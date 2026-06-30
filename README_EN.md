@@ -311,6 +311,25 @@ Enable MCP service in Features.
 ![image](https://github.com/user-attachments/assets/386282c2-7ff5-4797-a478-b4cca65984ba)
 ![image](https://github.com/user-attachments/assets/283c4702-cd40-4150-8efa-e23d515b13af)
 
+#### 2.3 Using Codex
+
+If you want the HTTP URL version in Codex, the project-level config can be:
+
+```toml
+[mcp_servers.agentdocs_http]
+url = "http://127.0.0.1:8020/mcp"
+```
+
+If you also want to keep a local stdio version:
+
+```toml
+[mcp_servers.agentdocs_stdio]
+command = ".venv/bin/python"
+args = ["main.py", "--transport", "stdio"]
+```
+
+The `url` variant requires the server to be started with `streamable-http` first.
+
 
 
 ## Building SSE MCP Server
@@ -451,6 +470,29 @@ if __name__ == "__main__":
 Launch command:
 ```bash
 uv run main.py --host 0.0.0.0 --port 8020
+```
+
+## Building HTTP MCP Server
+
+Starting from stable `mcp>=1.28.1,<2`, FastMCP supports `streamable-http`. This is the better fit when you want Codex or Inspector to connect directly via an HTTP URL.
+
+Launch command:
+
+```bash
+uv run main.py --transport streamable-http --host 0.0.0.0 --port 8020
+```
+
+Default endpoint:
+
+```text
+http://127.0.0.1:8020/mcp
+```
+
+The Python client in this repo now supports both transports:
+
+```bash
+uv run client.py http://127.0.0.1:8020/mcp
+uv run client.py http://127.0.0.1:8020/sse
 ```
 
 

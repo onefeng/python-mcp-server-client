@@ -331,6 +331,25 @@ uv run main.py
 通过对话它便通过 MCP 获取相关文档信息进行回答：
 ![image](https://github.com/user-attachments/assets/283c4702-cd40-4150-8efa-e23d515b13af)
 
+#### 2.3 基于 Codex
+
+如果你想看 HTTP URL 版本，Codex 项目级配置可以写成：
+
+```toml
+[mcp_servers.agentdocs_http]
+url = "http://127.0.0.1:8020/mcp"
+```
+
+如果你还想保留本地直启版本，也可以同时保留：
+
+```toml
+[mcp_servers.agentdocs_stdio]
+command = ".venv/bin/python"
+args = ["main.py", "--transport", "stdio"]
+```
+
+其中 `url` 版本要求你先把服务以 `streamable-http` 启起来。
+
 
 ## 构建 SSE MCP Server (基于 SSE 协议)
 
@@ -473,6 +492,29 @@ uv run main.py --host 0.0.0.0 --port 8020
 ```
 
 以上 MCP server 代码直接在你的云服务器跑即可。
+
+## 构建 HTTP MCP Server (基于 Streamable HTTP 协议)
+
+从稳定版 `mcp>=1.28.1,<2` 开始，FastMCP 已经支持 `streamable-http`。这个版本更适合给 Codex、Inspector 这类客户端直接通过 URL 连接。
+
+启动命令：
+
+```bash
+uv run main.py --transport streamable-http --host 0.0.0.0 --port 8020
+```
+
+默认 HTTP MCP 端点：
+
+```text
+http://127.0.0.1:8020/mcp
+```
+
+本项目里的 Python client 现在同时支持两种 URL：
+
+```bash
+uv run client.py http://127.0.0.1:8020/mcp
+uv run client.py http://127.0.0.1:8020/sse
+```
 
 ### 2. 构建 MCP Client
 

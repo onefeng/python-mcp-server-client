@@ -1,0 +1,6 @@
+[mcp_servers.agentdocs_http]
+url = "http://127.0.0.1:8020/mcp"
+
+# [mcp_servers.agentdocs_stdio]
+# command = ".venv/bin/python"
+# args = ["main.py", "--transport", "stdio"]
